@@ -1,0 +1,12 @@
+# Logs in with ${EMAIL} / ${PASSWORD}.
+appId: host.exp.exponent
+---
+- tapOn:
+    id: "login-email"
+- inputText: ${EMAIL}
+- tapOn:
+    id: "login-password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: "login-submit"

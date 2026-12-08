@@ -1,0 +1,19 @@
+# E2E 1 — Login form validation and error messages (Authenticate use case)
+appId: host.exp.exponent
+name: Login validation and wrong password
+env:
+  APP_URL: exp://10.0.2.2:8081
+---
+- runFlow: subflows/open-app.yaml
+# Empty form -> field errors
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Email is required."
+- assertVisible: "Password is required."
+# Wrong password -> one generic message (does not reveal whether the email exists)
+- runFlow:
+    file: subflows/login.yaml
+    env:
+      EMAIL: ahmed@example.com
+      PASSWORD: wrongpass1
+- assertVisible: "Email or password is incorrect."

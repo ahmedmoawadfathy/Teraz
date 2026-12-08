@@ -1,0 +1,44 @@
+# E2E 3 — Customer buys a tie, places the order with a map pin, and opens tracking
+# Covers FR1/FR3 (browse + details), FR6 (cart + checkout, Google Map pin), FR9 (tracking), SQLite storage
+appId: host.exp.exponent
+name: Place an order and track it
+env:
+  APP_URL: exp://10.0.2.2:8081
+---
+- runFlow: subflows/open-app.yaml
+- runFlow:
+    file: subflows/login.yaml
+    env:
+      EMAIL: ahmed@example.com
+      PASSWORD: password123
+- scrollUntilVisible:
+    element: "Navy Silk Tie"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Navy Silk Tie"
+- tapOn:
+    id: "product-add-to-cart"
+- assertVisible: "View cart"
+- tapOn: "View cart"
+- tapOn:
+    id: "cart-checkout"
+# Drop the delivery pin by tapping the Google Map
+- extendedWaitUntil:
+    visible:
+      id: "checkout-map"
+    timeout: 20000
+- tapOn:
+    id: "checkout-map"
+- scrollUntilVisible:
+    element:
+      id: "checkout-place-order"
+    direction: DOWN
+- tapOn:
+    id: "checkout-place-order"
+- extendedWaitUntil:
+    visible: "Thank you!.*"
+    timeout: 15000
+- tapOn:
+    id: "order-track"
+- assertVisible: "Preparing your order"
+- assertVisible: "Open route in Google Maps"

@@ -1,0 +1,27 @@
+# E2E 2 — Register form validation (onBlur / onSubmit events)
+appId: host.exp.exponent
+name: Register validation
+env:
+  APP_URL: exp://10.0.2.2:8081
+---
+- runFlow: subflows/open-app.yaml
+- tapOn: "Create an account"
+- tapOn:
+    id: "register-name"
+- inputText: "Al"
+- tapOn:
+    id: "register-email"
+- inputText: "ahmed@"
+- tapOn:
+    id: "register-password"
+- inputText: "123"
+- tapOn:
+    id: "register-confirm"
+- inputText: "124"
+- hideKeyboard
+- tapOn:
+    id: "register-submit"
+- assertVisible: "Name must be at least 3 characters."
+- assertVisible: "Enter a valid email address."
+- assertVisible: "Password must be at least 8 characters."
+- assertVisible: "Passwords do not match."

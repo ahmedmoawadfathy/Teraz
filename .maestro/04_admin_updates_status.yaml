@@ -1,0 +1,22 @@
+# E2E 4 — Admin moves an order to the next status (FR10) and the customer sees it live (FR9)
+appId: host.exp.exponent
+name: Admin updates order status
+env:
+  APP_URL: exp://10.0.2.2:8081
+---
+- runFlow: subflows/open-app.yaml
+- runFlow:
+    file: subflows/login.yaml
+    env:
+      EMAIL: admin@teraz.com
+      PASSWORD: Admin1234
+- assertVisible: "Admin panel"
+# Seeded order TRZ-1057 is "Shipped"
+- tapOn: "→ Out for delivery"
+- extendedWaitUntil:
+    visible: "→ Delivered"
+    timeout: 10000
+- tapOn: "TRZ-1057"
+- assertVisible: "Order tracking"
+- assertVisible: "Live"
+- assertVisible: "Arriving in about.*"

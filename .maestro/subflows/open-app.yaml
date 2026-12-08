@@ -1,0 +1,16 @@
+# Opens Teraz inside Expo Go with a clean database (first launch = fresh demo data).
+appId: host.exp.exponent
+---
+- launchApp:
+    clearState: true
+- openLink: ${APP_URL}
+# Expo Go can show its own tips the first time a project opens.
+- tapOn:
+    text: "Continue"
+    optional: true
+- tapOn:
+    text: "Got it"
+    optional: true
+- extendedWaitUntil:
+    visible: "Welcome back"
+    timeout: 90000
