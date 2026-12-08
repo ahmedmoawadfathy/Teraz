@@ -8,10 +8,11 @@ import {
   PlayfairDisplay_700Bold,
 } from '@expo-google-fonts/playfair-display';
 import { RootNavigator } from '@/app/navigation/RootNavigator';
-import { CartProvider } from '@/features/cart/hooks/useCart';
-import { FavouritesProvider } from '@/features/favourites/hooks/useFavourites';
-import { OrdersProvider } from '@/features/orders/hooks/useOrders';
-import { ProfileProvider } from '@/features/profile/hooks/useProfile';
+import { CartProvider } from '@/features/cart/viewmodel/useCart';
+import { FavouritesProvider } from '@/features/favourites/viewmodel/useFavourites';
+import { OrdersProvider } from '@/features/orders/viewmodel/useOrders';
+import { SessionProvider } from '@/features/auth/viewmodel/useSession';
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 
 export default function App() {
   const [fontsLoaded] = useFonts({ PlayfairDisplay_400Regular, PlayfairDisplay_600SemiBold, PlayfairDisplay_700Bold });
@@ -19,16 +20,18 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <ProfileProvider>
-        <FavouritesProvider>
-          <CartProvider>
-            <OrdersProvider>
-              <RootNavigator />
-              <StatusBar style="dark" />
-            </OrdersProvider>
-          </CartProvider>
-        </FavouritesProvider>
-      </ProfileProvider>
+      <ErrorBoundary context="App">
+        <SessionProvider>
+          <FavouritesProvider>
+            <CartProvider>
+              <OrdersProvider>
+                <RootNavigator />
+                <StatusBar style="dark" />
+              </OrdersProvider>
+            </CartProvider>
+          </FavouritesProvider>
+        </SessionProvider>
+      </ErrorBoundary>
     </SafeAreaProvider>
   );
 }
